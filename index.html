@@ -288,6 +288,12 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('name').value;
   $('err').textContent = '';
+  const clean = name.replace(/\s+/g, ' ').trim();
+  if (!/^\p{L}[\p{L} .'’-]*$/u.test(clean) || clean.split(' ').filter(w => /\p{L}{2,}/u.test(w)).length < 2){
+    $('err').textContent = 'Scrie numele și prenumele (doar litere), te rog.';
+    $('name').focus();
+    return;
+  }
   $('go').disabled = true; $('go').textContent = 'Pregătim cartonașul…';
   try {
     const res = await api('play', name);
